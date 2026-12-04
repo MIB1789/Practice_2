@@ -1,0 +1,5 @@
+-- Задание 1, пункт 5. Добавить три разные книги в личную подборку.
+-- ID 8: Евгений Онегин; ID 13: Война и мир; ID 15: Анна Каренина.
+INSERT INTO book_selection (book_id)
+VALUES (8), (13), (15)
+ON CONFLICT (book_id) DO NOTHING;

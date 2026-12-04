@@ -1,0 +1,24 @@
+-- Задание 2. Напишите SQL для пунктов 1–4 своего варианта.
+-- 1. Книги Пушкина: ID и название.
+SELECT id, title
+FROM library.books
+WHERE author = 'Пушкин'
+ORDER BY id;
+
+-- 2. Первые пять названий по алфавиту; при равенстве — по ID.
+SELECT id, title
+FROM library.books
+ORDER BY title, id
+LIMIT 5;
+
+-- 3. Романы, у которых нет доступных экземпляров.
+SELECT books.id, books.title, copies.available_copies
+FROM library.books AS books
+JOIN library.copies AS copies ON copies.book_id = books.id
+WHERE books.genre = 'роман' AND copies.available_copies = 0
+ORDER BY books.id;
+
+-- 4. Количество книг без доступных экземпляров.
+SELECT COUNT(*)
+FROM library.copies
+WHERE available_copies = 0;
